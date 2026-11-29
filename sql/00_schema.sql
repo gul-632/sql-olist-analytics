@@ -34,3 +34,18 @@ CREATE TABLE order_payments (
 CREATE TABLE order_reviews (
   review_id TEXT, order_id TEXT, review_score INTEGER, review_comment_title TEXT,
   review_comment_message TEXT, review_creation_date TIMESTAMP, review_answer_timestamp TIMESTAMP);
+
+
+  #-------------------ADD the Keys -----------------------
+ALTER TABLE customers ADD PRIMARY KEY (customer_id); 
+ALTER TABLE sellers ADD PRIMARY KEY (seller_id);
+ALTER TABLE products ADD PRIMARY KEY (prosuct_id);
+ALTER TABLE product_category_name_translation ADD PRIMARY KEY(product_category_name);
+ALTER TABLE orders ADD PRIMARY KEY (order_id, order_item_id);
+ALTER TABLE order_payments ADD PRIMARY KEY (order_id,paymeny_sequential);
+ALTER TABLE orders ADD FOREIGN KEY (customer_id) REFERENCES customers (customer_id);
+ALTER TABLE oder_items ADD FOREIGN KEY (order_id) REFERENCES orders(order_id);
+ALTER TABLE order_items ADD FOREIGN KEY (product_id) REFERENCES products (products_id);
+ALTER TABLE order_items ADD FOREIGN KEY (seller_id) REFERENCES sellers(seller_id);
+ALTER TABLE order_payments ADD FOREIGN KEY(order_id) REFERENCES orders(order_id);
+ALTER TABLE order_reviews ADD FOREIGN KEY (order_id) REFERENCES orders(order_id);
