@@ -39,7 +39,7 @@ CREATE TABLE order_reviews (
   #-------------------ADD the Keys -----------------------
 ALTER TABLE customers ADD PRIMARY KEY (customer_id); 
 ALTER TABLE sellers ADD PRIMARY KEY (seller_id);
-ALTER TABLE products ADD PRIMARY KEY (prosuct_id);
+ALTER TABLE products ADD PRIMARY KEY (product_id);
 ALTER TABLE product_category_name_translation ADD PRIMARY KEY(product_category_name);
 ALTER TABLE orders ADD PRIMARY KEY (order_id, order_item_id);
 ALTER TABLE order_payments ADD PRIMARY KEY (order_id,paymeny_sequential);
